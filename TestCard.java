@@ -6,10 +6,10 @@ public class TestCard {
         // Create a list of flashcards
         List<Card> cards = new ArrayList<>();
         cards.add(new Card("What come first design or code?", "design"));
-        cards.add(new Card("wrapping data and methods together and restricting direct access using access modifiers?", "Encapsulation"));
-        cards.add(new Card("allows one method name to perform different behaviors?", "Polymorphism"));
-        cards.add(new Card("hides internal details and shows only important functionality?", "Abstraction"));
-        cards.add(new Card("Composition vs Inheritance?", "Inheritance is an is-a relationship, while composition is a has-a relationship"));
+        cards.add(new Card("Protecting data by restricting access?", "Encapsulation"));
+        cards.add(new Card("Same method, different behaviors?", "Polymorphism"));
+        cards.add(new Card("Hiding details and showing essentials?", "Abstraction"));
+        cards.add(new Card("Redefining a parent class method in a child class?", "Overriding"));
         
         System.out.println("ORIGINAL ORDER OF CARDS:");
         printCards(cards);
@@ -22,18 +22,18 @@ public class TestCard {
         cards.get(2).recordCorrect();  
         cards.get(4).recordCorrect();  
         
-        System.out.println(" AFTER MARKING MISTAKES ");
+        System.out.println("\n AFTER MARKING MISTAKES ");
         printCards(cards);
         
         // Use the RecentMistakesFirstSorter to reorganize
         CardOrganizer organizer = new RecentMistakesFirstSorter();
         List<Card> organizedCards = organizer.organize(cards);
         
-        System.out.println(" AFTER ORGANIZING (Mistakes First) ");
+        System.out.println("\n AFTER ORGANIZING (Mistakes First) ");
         printCards(organizedCards);
         
         List<Card> allCorrectOrganized = organizer.organize(cards);
-        System.out.println("Original order preserved when no mistakes:");
+        System.out.println("\n Original order preserved when no mistakes:");
         printCards(allCorrectOrganized);
     }
     
